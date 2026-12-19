@@ -1,0 +1,15 @@
+[
+  { "pincode": "110001", "city": "New Delhi", "state": "Delhi", "serviceable": true, "codAvailable": true, "etaDays": 2, "riskLevel": "LOW" },
+  { "pincode": "400001", "city": "Mumbai", "state": "Maharashtra", "serviceable": true, "codAvailable": true, "etaDays": 2, "riskLevel": "LOW" },
+  { "pincode": "560001", "city": "Bengaluru", "state": "Karnataka", "serviceable": true, "codAvailable": true, "etaDays": 3, "riskLevel": "LOW" },
+  { "pincode": "500001", "city": "Hyderabad", "state": "Telangana", "serviceable": true, "codAvailable": true, "etaDays": 3, "riskLevel": "LOW" },
+  { "pincode": "600001", "city": "Chennai", "state": "Tamil Nadu", "serviceable": true, "codAvailable": true, "etaDays": 3, "riskLevel": "LOW" },
+  { "pincode": "700001", "city": "Kolkata", "state": "West Bengal", "serviceable": true, "codAvailable": true, "etaDays": 3, "riskLevel": "LOW" },
+  { "pincode": "411001", "city": "Pune", "state": "Maharashtra", "serviceable": true, "codAvailable": true, "etaDays": 2, "riskLevel": "LOW" },
+  { "pincode": "380001", "city": "Ahmedabad", "state": "Gujarat", "serviceable": true, "codAvailable": true, "etaDays": 3, "riskLevel": "MEDIUM" },
+  { "pincode": "302001", "city": "Jaipur", "state": "Rajasthan", "serviceable": true, "codAvailable": true, "etaDays": 4, "riskLevel": "MEDIUM" },
+  { "pincode": "160001", "city": "Chandigarh", "state": "Chandigarh", "serviceable": true, "codAvailable": true, "etaDays": 3, "riskLevel": "LOW" },
+  { "pincode": "226001", "city": "Lucknow", "state": "Uttar Pradesh", "serviceable": true, "codAvailable": false, "etaDays": 4, "riskLevel": "HIGH", "reason": "High RTO zone — prepaid only" },
+  { "pincode": "800001", "city": "Patna", "state": "Bihar", "serviceable": true, "codAvailable": false, "etaDays": 5, "riskLevel": "HIGH", "reason": "COD temporarily suspended for this zone" },
+  { "pincode": "799001", "city": "Agartala", "state": "Tripura", "serviceable": false, "codAvailable": false, "etaDays": 0, "riskLevel": "HIGH", "reason": "Outside express atelier coverage" }
+]

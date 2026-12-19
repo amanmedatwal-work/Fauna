@@ -1,0 +1,37 @@
+[
+  {
+    "category": "Orders & Shipping",
+    "q": "How long does FAUNA dispatch and delivery take?",
+    "a": "All in-stock monochrome pieces dispatch within 24 hours from our Mumbai or New Delhi FAUNA hubs. Metro deliveries arrive in 2–3 business days; rest of India takes 3–5 business days."
+  },
+  {
+    "category": "Cash on Delivery (COD)",
+    "q": "Is Cash on Delivery available on all products and pincodes?",
+    "a": "COD is available on orders between Rs 299 and Rs 5,000 (configurable by admin) across serviceable pincodes. Certain high-value items or fragile accessories may be marked Prepaid Only, and high-RTO pincodes require online payment."
+  },
+  {
+    "category": "Cash on Delivery (COD)",
+    "q": "Why is there a COD fee and how can I save Rs 40?",
+    "a": "Cash on Delivery carries a nominal Rs 49 doorstep cash-handling fee (waived above Rs 3,999). Choosing UPI, Card, or Net Banking waives the COD fee and saves you an extra Rs 40 instantly at checkout."
+  },
+  {
+    "category": "Cash on Delivery (COD)",
+    "q": "How does COD OTP verification and Partial COD work?",
+    "a": "For security, COD orders require a quick 4-digit phone OTP verification (and optional Rs 99 / 10% partial advance if enabled). Unconfirmed COD orders automatically cancel after 24 hours."
+  },
+  {
+    "category": "Cash on Delivery (COD)",
+    "q": "How are COD refunds processed if I return an item?",
+    "a": "COD order refunds are remitted directly to your verified UPI ID or bank account within 48 hours of quality inspection, with full live timeline tracking in My Account."
+  },
+  {
+    "category": "Returns & Sizing",
+    "q": "What is your return and exchange window?",
+    "a": "Unworn garments with original FAUNA seals may be returned or exchanged within 14 days of delivery. Initiate a pickup directly from My Account > Orders."
+  },
+  {
+    "category": "Sizing & Care",
+    "q": "How do FAUNA tailored coats and dresses fit?",
+    "a": "Our tailoring uses an architectural boxy-relaxed block. Take your usual size for an editorial drape, or size down one step for a closer shoulder line."
+  }
+]

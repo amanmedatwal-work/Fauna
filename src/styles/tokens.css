@@ -1,0 +1,62 @@
+:root {
+  /* Strict Black & White Palette (White Primary, Black Secondary) */
+  --black: #000000;
+  --rich-black: #0A0A0A;
+  --charcoal: #1C1C1C;
+  --mid-grey: #767676;
+  --light-grey: #E5E5E5;
+  --off-white: #F7F7F7;
+  --white: #FFFFFF;
+
+  /* Functional Semantic Colors Only */
+  --error: #C0392B;
+  --success: #2E7D32;
+
+  /* Typography */
+  --font-display: 'Syne', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing Scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows & Borders */
+  --border-light: 1px solid var(--light-grey);
+  --border-dark: 1px solid rgba(255, 255, 255, 0.14);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.16);
+
+  /* Layout */
+  --container-max: 1440px;
+  --nav-height: 76px;
+  --announcement-height: 0px;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 40;
+  --z-dropdown: 50;
+  --z-drawer: 70;
+  --z-modal: 85;
+  --z-toast: 95;
+  --z-curtain: 98;
+  --z-cursor: 100;
+
+  /* Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

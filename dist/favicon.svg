@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="FAUNA">
+  <style>
+    path { fill: #FFFFFF; }
+    @media (prefers-color-scheme: light) {
+      path { fill: #000000; }
+    }
+  </style>
+  <path d="M3 2H14L13 4H5V7H12L11 9H5V14H3Z"/>
+</svg>

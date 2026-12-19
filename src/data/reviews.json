@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rev-1",
+    "productSlug": "nocturne-sequin-tie",
+    "author": "Aarav Malhotra",
+    "city": "Mumbai",
+    "rating": 5,
+    "title": "Exact hero silhouette, effortless drape",
+    "comment": "The electric cobalt satin against matte black sequins looks extraordinary under gallery lighting. Arrived next day via COD.",
+    "date": "2026-11-24",
+    "verified": true,
+    "photo": "/images/products/p22-2.webp"
+  },
+  {
+    "id": "rev-2",
+    "productSlug": "architectural-wool-blazer",
+    "author": "Meera Kapoor",
+    "city": "New Delhi",
+    "rating": 5,
+    "title": "Razor-sharp tailored cut",
+    "comment": "Structured shoulders feel sculptural yet light. Packaging in matte black archival box was flawless.",
+    "date": "2026-11-19",
+    "verified": true,
+    "photo": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/2.webp"
+  },
+  {
+    "id": "rev-3",
+    "productSlug": "monolith-leather-trench",
+    "author": "Kabir Sen",
+    "city": "Bengaluru",
+    "rating": 5,
+    "title": "Statement piece for winter",
+    "comment": "Sculpted drape and clean seaming. Paid via UPI to save Rs 40 and received it in 48 hours.",
+    "date": "2026-11-12",
+    "verified": true,
+    "photo": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/2.webp"
+  },
+  {
+    "id": "rev-4",
+    "productSlug": "square-toe-monolith-derby",
+    "author": "Rhea Nair",
+    "city": "Pune",
+    "rating": 4,
+    "title": "Architectural evening finish",
+    "comment": "Balanced pitch and supple leather insole right out of the box. True to European sizing.",
+    "date": "2026-10-30",
+    "verified": true,
+    "photo": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp"
+  },
+  {
+    "id": "rev-5",
+    "productSlug": "sculpted-box-tote",
+    "author": "Zoya Siddiqui",
+    "city": "Hyderabad",
+    "rating": 5,
+    "title": "Holds a 14-inch laptop effortlessly",
+    "comment": "Zero flashy hardware, pure form. The grain on the leather is remarkable.",
+    "date": "2026-10-18",
+    "verified": true,
+    "photo": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp"
+  },
+  {
+    "id": "rev-6",
+    "productSlug": "merino-funnel-turtleneck",
+    "author": "Vikramaditya Rao",
+    "city": "Chennai",
+    "rating": 5,
+    "title": "Effortless pleat structure",
+    "comment": "Wears cleanly underneath a longline black coat without bulk. Zero pilling after gentle hand wash.",
+    "date": "2026-10-05",
+    "verified": true,
+    "photo": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/2.webp"
+  }
+]

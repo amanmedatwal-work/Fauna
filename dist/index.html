@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAUNA — Monochrome Luxury</title>
+  <meta name="description"
+    content="FAUNA: Strict black & white luxury fashion, architectural tailoring, leather goods, and contemporary accessories." />
+  <link rel="preload" as="image" href="/images/hero-video-poster.webp" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: #000000;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: -9999px;
+      opacity: 0;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+      left: 16px;
+      opacity: 1;
+      z-index: 9999;
+      background: #000;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    #boot-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #FFFFFF;
+      color: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+
+    #boot-splash.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .boot-f-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: faunaBootDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards, faunaBootFill 0.35s ease 0.55s forwards;
+    }
+
+    @keyframes faunaBootDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes faunaBootFill {
+      from {
+        fill: transparent;
+      }
+
+      to {
+        fill: #000000;
+      }
+    }
+
+    .boot-line {
+      width: 120px;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .boot-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: #000000;
+      animation: bootSlide 0.9s ease-in-out infinite;
+    }
+
+    @keyframes bootSlide {
+      0% {
+        transform: translateX(-110%);
+      }
+
+      100% {
+        transform: translateX(240%);
+      }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-0qsuGgK5.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-Cv7Rbbxj.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-BLvuNLuW.css">
+</head>
+
+<body>
+  <div id="boot-splash" aria-hidden="true">
+    <div class="boot-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 108 108" width="44" height="44" aria-hidden="true">
+        <path class="boot-f-path" d="M18 0H82L75 12H30V44H68L61 56H30V100H18Z" fill="transparent" stroke="#000000"
+          stroke-width="3.2" />
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 100" height="14" aria-hidden="true">
+        <path d="M0 0H64L57 12H12V44H50L43 56H12V100H0Z" fill="#000000" />
+        <path d="M113 0H127L162 100H149L120 16L91 100H78Z" fill="#000000" />
+        <path d="M113 62H136L140 73H106Z" fill="#000000" />
+        <path
+          d="M182 0H194V64C194 81 205 89 218 89C231 89 242 81 242 64V0H254V64C254 88 239 100 218 100C197 100 182 88 182 64Z"
+          fill="#000000" />
+        <path d="M278 0H291L340 78V0H352V100H339L290 22V100H278Z" fill="#000000" />
+        <path d="M405 0H419L454 100H441L412 16L383 100H370Z" fill="#000000" />
+        <path d="M405 62H428L432 73H398Z" fill="#000000" />
+      </svg>
+    </div>
+    <div class="boot-line"></div>
+  </div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="page-curtain" class="page-curtain" aria-hidden="true"></div>
+  <div id="curtain-loader" class="curtain-loader" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 108 108" width="46" height="46" aria-hidden="true">
+      <path id="curtain-f-path" d="M18 0H82L75 12H30V44H68L61 56H30V100H18Z" fill="transparent" stroke="#FFFFFF"
+        stroke-width="3.2" />
+    </svg>
+  </div>
+
+  <div id="app">
+    <div id="announcement-root"></div>
+    <header id="navbar-root"></header>
+    <main id="main-content" tabindex="-1"></main>
+    <footer id="footer-root"></footer>
+  </div>
+
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  <div id="chat-widget-root"></div>
+  <div id="cookie-root"></div>
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+</body>
+
+</html>
