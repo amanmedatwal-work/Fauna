@@ -14,15 +14,73 @@
     "isNew": true,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["NEW", "SALE"],
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Obsidian Black", "Chalk White"],
+    "tags": [
+      "NEW",
+      "SALE"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Obsidian Black",
+      "Chalk White"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/2.webp"
     ],
     "description": "Single-breasted blazer tailored in Japanese double-faced virgin wool with sharp padded shoulders and concealed closure.",
-    "details": ["100% Virgin Wool Gabardine", "Cupro Bemberg lining", "Internal passport welt pocket", "Dry clean only"]
+    "details": [
+      "100% Virgin Wool Gabardine",
+      "Cupro Bemberg lining",
+      "Internal passport welt pocket",
+      "Dry clean only"
+    ],
+    "productId": "FNA-TLR-0001",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "100% Virgin Wool Gabardine",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "dry-clean",
+        "label": "Dry clean only"
+      }
+    ],
+    "authenticityToken": "030a8fcb6d8b677dfa7f3831db8dff58",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "XL",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "5w6ZjVufgj6LUd"
   },
   {
     "id": "prod-2",
@@ -39,15 +97,71 @@
     "isNew": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["XS", "S", "M", "L"],
-    "colors": ["Pitch Black", "Ash Charcoal"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Pitch Black",
+      "Ash Charcoal"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/2.webp"
     ],
     "description": "Structured corset bodice paired with a pleated monochrome column skirt in Italian worsted wool blend.",
-    "details": ["Italian worsted wool blend", "Concealed side zip", "Tailored waist silhouette"]
+    "details": [
+      "Italian worsted wool blend",
+      "Concealed side zip",
+      "Tailored waist silhouette"
+    ],
+    "productId": "FNA-TLR-0002",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Italian worsted wool blend",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "7b02678314ea19ed6c1ac556a18522c0",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "XS",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "u66sAwdbQqQPr5"
   },
   {
     "id": "prod-3",
@@ -64,15 +178,64 @@
     "isNew": false,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["S", "M", "L"],
-    "colors": ["Obsidian Black", "Off White"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Obsidian Black",
+      "Off White"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/2.webp"
     ],
     "description": "Contemporary tailored dress cut in structured monochrome crepe with clean architectural seams.",
-    "details": ["Crisp woven wool-silk blend", "Lined bodice", "Made in Mumbai Atelier"]
+    "details": [
+      "Crisp woven wool-silk blend",
+      "Lined bodice",
+      "Made in Mumbai Atelier"
+    ],
+    "productId": "FNA-TLR-0003",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Crisp woven wool-silk blend",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "Mumbai Atelier",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "26e95f80ab6cfcf6a222c39e3bed27e7",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "TUgVMFBF8MMFka"
   },
   {
     "id": "prod-4",
@@ -89,15 +252,71 @@
     "isNew": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Pure White", "Pure Black"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Pure White",
+      "Pure Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/1.webp",
       "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/2.webp"
     ],
     "description": "Crisp 120s two-ply Egyptian cotton poplin shirt with relaxed tailored shoulders.",
-    "details": ["100% Egyptian Cotton", "Mother-of-pearl buttons", "French seams"]
+    "details": [
+      "100% Egyptian Cotton",
+      "Mother-of-pearl buttons",
+      "French seams"
+    ],
+    "productId": "FNA-TLR-0004",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "100% Egyptian Cotton",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "da512e077bfd1061e2af127c2e808554",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "XL",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "K6AR6vTwRpAthr"
   },
   {
     "id": "prod-5",
@@ -115,14 +334,67 @@
     "isBestSeller": false,
     "isOnSale": false,
     "tags": [],
-    "sizes": ["XS", "S", "M", "L"],
-    "colors": ["Obsidian Black"],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Obsidian Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/2.webp"
     ],
     "description": "Floor-sweeping obsidian evening gown crafted in fluid silk-crepe with minimalist neckline.",
-    "details": ["Wool-silk barathea", "Satin lapel trim", "Tailored slim fit"]
+    "details": [
+      "Wool-silk barathea",
+      "Satin lapel trim",
+      "Tailored slim fit"
+    ],
+    "productId": "FNA-TLR-0005",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Wool-silk barathea",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "a08debb9e49cbac7e89702d136486f3e",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "XS",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "Pyh6AMbgcVUYUs"
   },
   {
     "id": "prod-6",
@@ -139,15 +411,71 @@
     "isNew": true,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["NEW", "PREPAID ONLY"],
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Obsidian Black"],
+    "tags": [
+      "NEW",
+      "PREPAID ONLY"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Obsidian Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/2.webp"
     ],
     "description": "Architectural lambskin corset layered over a sculpted longline black skirt.",
-    "details": ["Supple drum-dyed leather", "Prepaid only due to bespoke courier insurance", "Structured seaming"]
+    "details": [
+      "Supple drum-dyed leather",
+      "Prepaid only due to bespoke courier insurance",
+      "Structured seaming"
+    ],
+    "productId": "FNA-OTR-0001",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Supple drum-dyed leather",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "5850a449b3960834a59507bcb66d1fa5",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "XL",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "tWVRNB2nNGGnWw"
   },
   {
     "id": "prod-7",
@@ -164,15 +492,64 @@
     "isNew": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["S", "M", "L"],
-    "colors": ["Smoke Grey", "Pure Black"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Smoke Grey",
+      "Pure Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
       "https://cdn.dummyjson.com/product-images/tops/gray-dress/2.webp"
     ],
     "description": "Clean mid-calf grey studio dress tailored with soft drape and minimal collar.",
-    "details": ["80% Virgin Wool, 20% Cashmere", "Hand-finished hem", "Relaxed fit"]
+    "details": [
+      "80% Virgin Wool, 20% Cashmere",
+      "Hand-finished hem",
+      "Relaxed fit"
+    ],
+    "productId": "FNA-OTR-0002",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "80% Virgin Wool, 20% Cashmere",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "b7856c7062b87619697f64733c994bd8",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "PwwN4ihsAVeCN7"
   },
   {
     "id": "prod-8",
@@ -189,15 +566,64 @@
     "isNew": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["S", "M", "L"],
-    "colors": ["Matte Black", "Cobalt Check"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Matte Black",
+      "Cobalt Check"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
       "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/2.webp"
     ],
     "description": "Heavyweight brushed cotton overshirt with tailored cuff and architectural box pleat.",
-    "details": ["100% Brushed Twill", "Concealed placket", "Layer-ready cut"]
+    "details": [
+      "100% Brushed Twill",
+      "Concealed placket",
+      "Layer-ready cut"
+    ],
+    "productId": "FNA-OTR-0003",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "100% Brushed Twill",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "7a87a77f46a3a95641392d0328013a3e",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "M59NPjSjHbJMzC"
   },
   {
     "id": "prod-9",
@@ -214,15 +640,64 @@
     "isNew": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["M", "L", "XL"],
-    "colors": ["Carbon Black", "Chalk White"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Carbon Black",
+      "Chalk White"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
       "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/2.webp"
     ],
     "description": "Midweight structured plaid shirt-jacket engineered for transitional city transit.",
-    "details": ["Combed organic twill", "Articulated sleeves", "Chest utility pockets"]
+    "details": [
+      "Combed organic twill",
+      "Articulated sleeves",
+      "Chest utility pockets"
+    ],
+    "productId": "FNA-OTR-0004",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Combed organic twill",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "f3b9367b8d4ce2dc70177512628f4bfa",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "XL",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "2pdPBnLCDRxqK8"
   },
   {
     "id": "prod-10",
@@ -239,15 +714,72 @@
     "isNew": false,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "colors": ["Pure Black", "Ivory White"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Pure Black",
+      "Ivory White"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
       "https://cdn.dummyjson.com/product-images/tops/tartan-dress/2.webp"
     ],
     "description": "Modern pleated A-line dress designed for sleek layering beneath crisp overcoats.",
-    "details": ["Fine brushed weave", "Knife-pleated skirt", "Hand wash cold"]
+    "details": [
+      "Fine brushed weave",
+      "Knife-pleated skirt",
+      "Hand wash cold"
+    ],
+    "productId": "FNA-DRS-0001",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Fine brushed weave",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "cold-wash",
+        "label": "Hand wash cold"
+      }
+    ],
+    "authenticityToken": "38d9c6b3a86ed0418849843a2463b7c8",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "XS",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "s8ycx5NChZQtWk"
   },
   {
     "id": "prod-11",
@@ -264,15 +796,64 @@
     "isNew": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["S", "M", "L"],
-    "colors": ["Obsidian Black", "Stone Grey"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Obsidian Black",
+      "Stone Grey"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/tops/short-frock/1.webp",
       "https://cdn.dummyjson.com/product-images/tops/short-frock/2.webp"
     ],
     "description": "Sculpted fit-and-flare studio mini dress with crisp flared hem.",
-    "details": ["Heavyweight combed cotton blend", "Concealed zip", "Tailored waist"]
+    "details": [
+      "Heavyweight combed cotton blend",
+      "Concealed zip",
+      "Tailored waist"
+    ],
+    "productId": "FNA-DRS-0002",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Heavyweight combed cotton blend",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "9d9f08d66f7f7d747568054b05dd1b0a",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "Pr2fyfNYjVVndT"
   },
   {
     "id": "prod-12",
@@ -290,14 +871,68 @@
     "isBestSeller": true,
     "isOnSale": false,
     "tags": [],
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Chalk White", "Charcoal"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Chalk White",
+      "Charcoal"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
       "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/2.webp"
     ],
     "description": "Breathable warm-weather shift dress cut for clean movement and effortless drape.",
-    "details": ["100% Organic Cotton", "Relaxed silhouette", "Minimalist fit"]
+    "details": [
+      "100% Organic Cotton",
+      "Relaxed silhouette",
+      "Minimalist fit"
+    ],
+    "productId": "FNA-DRS-0003",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "100% Organic Cotton",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "3086240d86d384fc1b0d4cb0187e96bc",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "XL",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "qvFG4bhh4Sqjzk"
   },
   {
     "id": "prod-13",
@@ -314,15 +949,64 @@
     "isNew": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["S", "M", "L"],
-    "colors": ["Cobalt Blue", "Pure Black"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Cobalt Blue",
+      "Pure Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
       "https://cdn.dummyjson.com/product-images/tops/blue-frock/2.webp"
     ],
     "description": "High-crew structured sleeveless studio dress echoing our electric cobalt accent palette.",
-    "details": ["70% Cotton, 30% Silk", "Tailored armhole cut", "Minimalist zip"]
+    "details": [
+      "70% Cotton, 30% Silk",
+      "Tailored armhole cut",
+      "Minimalist zip"
+    ],
+    "productId": "FNA-DRS-0004",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "70% Cotton, 30% Silk",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "6517459f6fcdb426e54ef9c95e10e5dc",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "S",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "M",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "L",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "L6uua6yXWZpVys"
   },
   {
     "id": "prod-14",
@@ -339,15 +1023,71 @@
     "isNew": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["UK 5", "UK 6", "UK 7", "UK 8", "UK 9"],
-    "colors": ["Polished Black"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "UK 5",
+      "UK 6",
+      "UK 7",
+      "UK 8",
+      "UK 9"
+    ],
+    "colors": [
+      "Polished Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/2.webp"
     ],
     "description": "Chiseled monochrome evening court shoe built with cushioned leather insole.",
-    "details": ["French Box Calfskin", "Leather outsole", "Includes dust bags"]
+    "details": [
+      "French Box Calfskin",
+      "Leather outsole",
+      "Includes dust bags"
+    ],
+    "productId": "FNA-FTW-0001",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "French Box Calfskin",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "51714d6aa6c69bcfd40efff1e8ed38d2",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "UK 5",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 6",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 7",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 8",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "qUwLsBH3eA6M4B"
   },
   {
     "id": "prod-15",
@@ -364,15 +1104,71 @@
     "isNew": false,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["UK 7", "UK 8", "UK 9", "UK 10"],
-    "colors": ["Obsidian / Crimson", "Matte Black"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ],
+    "colors": [
+      "Obsidian / Crimson",
+      "Matte Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp",
       "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp"
     ],
     "description": "High-ankle court sneaker-boot in full-grain leather with structured collar.",
-    "details": ["Full-grain calf leather", "Padded collar interior", "Cup sole traction"]
+    "details": [
+      "Full-grain calf leather",
+      "Padded collar interior",
+      "Cup sole traction"
+    ],
+    "productId": "FNA-FTW-0002",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Full-grain calf leather",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "44f78af475fb8161799b1b783990a3eb",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "UK 7",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 8",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 9",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 10",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "MPkdgM3D7BQiyY"
   },
   {
     "id": "prod-16",
@@ -389,15 +1185,72 @@
     "isNew": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
-    "colors": ["Obsidian Black", "Optic White"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "UK 6",
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ],
+    "colors": [
+      "Obsidian Black",
+      "Optic White"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/2.webp"
     ],
     "description": "Clean open-heel leather slide with tonal cross-band and stitched leather sole.",
-    "details": ["Supple Italian calfskin", "Blake stitched sole", "Cushioned leather footbed"]
+    "details": [
+      "Supple Italian calfskin",
+      "Blake stitched sole",
+      "Cushioned leather footbed"
+    ],
+    "productId": "FNA-FTW-0003",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Supple Italian calfskin",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "138206a0c7238e2734ee9d3cead1d3ca",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "UK 6",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 7",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 8",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 9",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "Jr9qj6xKX4TTC3"
   },
   {
     "id": "prod-17",
@@ -414,15 +1267,72 @@
     "isNew": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
-    "colors": ["Pure White", "Pure Black"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10",
+      "UK 11"
+    ],
+    "colors": [
+      "Pure White",
+      "Pure Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp",
       "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/2.webp"
     ],
     "description": "Low-profile studio runner set on a sculpted shock-absorbing midsole.",
-    "details": ["Nappa leather & ripstop mesh", "Waxed laces", "Removable memory footbed"]
+    "details": [
+      "Nappa leather & ripstop mesh",
+      "Waxed laces",
+      "Removable memory footbed"
+    ],
+    "productId": "FNA-FTW-0004",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Nappa leather & ripstop mesh",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "ce8435f2f55c5a10c5f07ac8c54945bb",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "UK 7",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 8",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 9",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      },
+      {
+        "label": "UK 10",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "MarhdUCfqeYzZ8"
   },
   {
     "id": "prod-18",
@@ -439,15 +1349,49 @@
     "isNew": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["ONE SIZE"],
-    "colors": ["Pure Black"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      "Pure Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/2.webp"
     ],
     "description": "Architectural top-handle tote cut from structured pebbled leather with internal laptop divider.",
-    "details": ["Fits 14-inch laptop", "Suede interior lining", "Concealed magnetic clasp"]
+    "details": [
+      "Fits 14-inch laptop",
+      "Suede interior lining",
+      "Concealed magnetic clasp"
+    ],
+    "productId": "FNA-BAG-0001",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Fits 14-inch laptop",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "74f25a8e6c460ae854c70ee2f80a59d4",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "ONE SIZE",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "RjiQrNNPJKfmmB"
   },
   {
     "id": "prod-19",
@@ -464,15 +1408,50 @@
     "isNew": false,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["ONE SIZE"],
-    "colors": ["Obsidian Black", "Chalk White"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      "Obsidian Black",
+      "Chalk White"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/2.webp"
     ],
     "description": "Slim leather crossbody bag with adjustable strap and minimalist brushed hardware.",
-    "details": ["Pebbled calf leather", "Brushed steel clips", "3 internal card slots"]
+    "details": [
+      "Pebbled calf leather",
+      "Brushed steel clips",
+      "3 internal card slots"
+    ],
+    "productId": "FNA-BAG-0002",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Pebbled calf leather",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "e1e670602d6b26a837e81baa42dff6bb",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "ONE SIZE",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "ZJsPYgKtCPADVA"
   },
   {
     "id": "prod-20",
@@ -489,15 +1468,49 @@
     "isNew": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["ONE SIZE"],
-    "colors": ["Pure Black"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      "Pure Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/2.webp"
     ],
     "description": "Structured evening bag with clean geometric lines and dual top handles.",
-    "details": ["Smooth satin-finish leather", "Nappa interior", "Made in Italy"]
+    "details": [
+      "Smooth satin-finish leather",
+      "Nappa interior",
+      "Made in Italy"
+    ],
+    "productId": "FNA-BAG-0003",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Smooth satin-finish leather",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "Italy",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "6a2332e9871ef1a727d1c3a72457b514",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "ONE SIZE",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "KZYhJUHLUSPr7d"
   },
   {
     "id": "prod-21",
@@ -515,14 +1528,47 @@
     "isBestSeller": true,
     "isOnSale": false,
     "tags": [],
-    "sizes": ["ONE SIZE"],
-    "colors": ["Pure White", "Pure Black"],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      "Pure White",
+      "Pure Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/2.webp"
     ],
     "description": "Clean optical-white studio daypack with minimal matte zip pulls.",
-    "details": ["Structured vegan leather", "Padded shoulder straps", "Dust bag included"]
+    "details": [
+      "Structured vegan leather",
+      "Padded shoulder straps",
+      "Dust bag included"
+    ],
+    "productId": "FNA-BAG-0004",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Structured vegan leather",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "41dbdd518193bb87f5794273a67605bc",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "ONE SIZE",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "PWGYtAzGV84NTx"
   },
   {
     "id": "prod-22",
@@ -532,19 +1578,58 @@
     "brand": "FAUNA",
     "price": 1799,
     "oldPrice": 2199,
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 64,
     "stock": 28,
     "codEligible": true,
     "isNew": true,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["NEW", "HERO PIECE"],
-    "sizes": ["ONE SIZE"],
-    "colors": ["Electric Cobalt / Sequin"],
-    "images": ["/images/products/p22-1.webp", "/images/products/p22-2.webp"],
+    "tags": [
+      "NEW",
+      "HERO PIECE"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      "Electric Cobalt / Sequin"
+    ],
+    "images": [
+      "/images/products/p22-1.webp",
+      "/images/products/p22-2.webp"
+    ],
     "description": "Our signature hero necktie pairing luminous electric blue mulberry satin upper with hand-embroidered black, silver, and copper sequins.",
-    "details": ["100% Mulberry Silk Satin", "Hand-applied metallic sequins", "7.5cm modern blade", "Archival presentation box"]
+    "details": [
+      "100% Mulberry Silk Satin",
+      "Hand-applied metallic sequins",
+      "7.5cm modern blade",
+      "Archival presentation box"
+    ],
+    "productId": "FNA-TIE-0001",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "100% Mulberry Silk Satin",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "95472aa209464e9e9ad201014d267543",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "One Size",
+        "length": "[VERIFY]",
+        "width": "7.5 cm blade",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "LSdcDfeFa5BPHE"
   },
   {
     "id": "prod-23",
@@ -561,15 +1646,49 @@
     "isNew": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["39mm"],
-    "colors": ["Brushed Silver / Black"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "39mm"
+    ],
+    "colors": [
+      "Brushed Silver / Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/1.webp",
       "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/2.webp"
     ],
     "description": "Monochrome guilloche black-dial dress watch set in polished 316L stainless steel.",
-    "details": ["Sapphire crystal", "Automatic movement", "Water resistant"]
+    "details": [
+      "Sapphire crystal",
+      "Automatic movement",
+      "Water resistant"
+    ],
+    "productId": "FNA-ACC-0001",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Sapphire crystal",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "1cbe10ab150e5ca91481fbef13ec3a0e",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "39mm",
+        "length": "39mm case",
+        "width": "[VERIFY]",
+        "knot": "—"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "BmrKX7XS4Pa5in"
   },
   {
     "id": "prod-24",
@@ -586,15 +1705,50 @@
     "isNew": false,
     "isBestSeller": true,
     "isOnSale": true,
-    "tags": ["SALE"],
-    "sizes": ["ONE SIZE"],
-    "colors": ["Gloss Black", "Translucent Smoke"],
+    "tags": [
+      "SALE"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      "Gloss Black",
+      "Translucent Smoke"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
       "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/2.webp"
     ],
     "description": "8mm Japanese Mazzucchelli acetate sunglasses with Carl Zeiss obsidian lenses.",
-    "details": ["100% UVA/UVB protection", "5-barrel steel hinges", "Includes leather case"]
+    "details": [
+      "100% UVA/UVB protection",
+      "5-barrel steel hinges",
+      "Includes leather case"
+    ],
+    "productId": "FNA-ACC-0002",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "100% UVA/UVB protection",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "2411617971f736b4c05f05f2936e5227",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "ONE SIZE",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "KBKCZXFqggJdQU"
   },
   {
     "id": "prod-25",
@@ -612,14 +1766,46 @@
     "isBestSeller": false,
     "isOnSale": false,
     "tags": [],
-    "sizes": ["36mm"],
-    "colors": ["Brushed Silver"],
+    "sizes": [
+      "36mm"
+    ],
+    "colors": [
+      "Brushed Silver"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp",
       "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/2.webp"
     ],
     "description": "Integrated brushed steel bracelet watch engineered with minimalist monochrome dial.",
-    "details": ["Integrated 316L bracelet", "Exhibition caseback", "Presentation box"]
+    "details": [
+      "Integrated 316L bracelet",
+      "Exhibition caseback",
+      "Presentation box"
+    ],
+    "productId": "FNA-ACC-0003",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Integrated 316L bracelet",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "b95b4e6865ea2d338c5a4aab3e5f89a2",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "36mm",
+        "length": "36mm case",
+        "width": "[VERIFY]",
+        "knot": "—"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "BQqFNimDBtxZbM"
   },
   {
     "id": "prod-26",
@@ -636,14 +1822,48 @@
     "isNew": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "tags": ["NEW"],
-    "sizes": ["ONE SIZE"],
-    "colors": ["Gloss Black"],
+    "tags": [
+      "NEW"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      "Gloss Black"
+    ],
     "images": [
       "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/1.webp",
       "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/2.webp"
     ],
     "description": "Lightweight architectural frame with polarized obsidian lenses and beveled bridge.",
-    "details": ["Polarized lenses", "Spring hinges", "Microfiber pouch included"]
+    "details": [
+      "Polarized lenses",
+      "Spring hinges",
+      "Microfiber pouch included"
+    ],
+    "productId": "FNA-ACC-0004",
+    "animalInspiration": "[VERIFY]",
+    "fabric": "Polarized lenses",
+    "fabricWeightGsm": "[VERIFY with supplier]",
+    "manufacturedIn": "[VERIFY with supplier]",
+    "washCare": [
+      {
+        "code": "verify",
+        "label": "[VERIFY with supplier]"
+      }
+    ],
+    "authenticityToken": "fcd5220510db7d0f543cd5369437ddd3",
+    "verifiedAt": "2026-12-22T00:00:00.000Z",
+    "sizeGuide": [
+      {
+        "label": "ONE SIZE",
+        "length": "[VERIFY]",
+        "width": "[VERIFY]",
+        "knot": "[VERIFY]"
+      }
+    ],
+    "qrGeneratedAt": "2026-12-22T00:00:00.000Z",
+    "qrVersion": 1,
+    "passportCode": "6dWCLS3W8vUMNp"
   }
 ]

@@ -2,6 +2,28 @@ import { Chart, registerables } from 'chart.js';
 import { getState, setState, formatRs, resetDemoStore } from '../store.js';
 import { api } from '../api.js';
 import { showToast } from '../components/toast.js';
+import { openConfirmModal } from '../components/modals.js';
+import {
+  renderQrSvg,
+  svgToImageData,
+  downloadQrPngFromSvg,
+  downloadSvgString,
+  CENTER_MARK_RATIO,
+} from '../lib/qr.js';
+import { decodeQrFromImageData } from '../lib/qr-decode.js';
+import {
+  WASH_CARE_OPTIONS,
+  getPassportData,
+  generatePassportCode,
+  signPassportToken,
+  buildPassportPath,
+  buildPassportQrUrl,
+  formatPassportDate,
+  formatAdminTokenPreview,
+  generateNextProductId,
+  openPrintLabelDialog,
+  escapeHtml,
+} from '../lib/passport.js';
 
 Chart.register(...registerables);
 
@@ -94,19 +116,21 @@ export async function render(container, ctx) {
       </div>
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>COD</th><th>Actions</th></tr></thead>
+          <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>COD</th><th>Actions</th></tr></thead>
           <tbody>
             ${s.products
         .map(
           (p) => `
               <tr>
-                <td><strong>${p.name}</strong></td>
-                <td style="text-transform:capitalize;">${p.category}</td>
+                <td><code class="adm-id-code">${escapeHtml(p.productId || '—')}</code></td>
+                <td><strong>${escapeHtml(p.name)}</strong></td>
+                <td style="text-transform:capitalize;">${escapeHtml(p.category)}</td>
                 <td>${formatRs(p.price)}</td>
                 <td>${p.stock}</td>
                 <td>${p.codEligible ? 'Yes' : 'Prepaid Only'}</td>
-                <td style="display:flex;gap:8px;">
+                <td style="display:flex;gap:6px;flex-wrap:wrap;">
                   <a href="/admin/product-edit/${p.id}" class="btn btn-outline btn-sm">Edit</a>
+                  <a href="/admin/product-edit/${p.id}?tab=passport" class="btn btn-outline btn-sm">Passport</a>
                   <button type="button" class="btn btn-outline btn-sm js-adm-del-prod" data-id="${p.id}">Delete</button>
                 </td>
               </tr>
@@ -119,27 +143,203 @@ export async function render(container, ctx) {
     `;
   } else if (section === 'product-form') {
     const editing = isProductEdit ? s.products.find((p) => p.id === ctx.params.id) : null;
+    const activeTab = ctx.query?.tab === 'passport' ? 'passport' : 'details';
+    const passport = editing
+      ? getPassportData(editing)
+      : {
+          productId: generateNextProductId(s.products, 'tailoring'),
+          passportCode: generatePassportCode(s.products),
+          animalInspiration: '[VERIFY]',
+          fabric: '[VERIFY with supplier]',
+          fabricWeightGsm: '[VERIFY with supplier]',
+          manufacturedIn: '[VERIFY with supplier]',
+          washCare: [{ code: 'verify', label: '[VERIFY with supplier]' }],
+          authenticityToken: '',
+          verifiedAt: '',
+          sizeGuide: [{ label: 'One Size', length: '[VERIFY]', width: '[VERIFY]', knot: '[VERIFY]' }],
+          qrGeneratedAt: '',
+          qrVersion: 1,
+        };
+    const washCodes = new Set((passport.washCare || []).map((w) => (typeof w === 'string' ? w : w.code)));
+    const hasQrPreview = Boolean(editing && passport.passportCode && passport.authenticityToken);
+    const previewQrUrl = hasQrPreview ? buildPassportQrUrl(editing) : '';
+    const initialCenterMark = editing ? (editing.qrCenterMark !== false) : true;
+    const initialStoredSvg =
+      hasQrPreview && editing.qrSvg && editing.qrSvgVersion === passport.qrVersion && editing.qrSvgCode === passport.passportCode
+        ? editing.qrSvg
+        : hasQrPreview
+          ? renderQrSvg(previewQrUrl, {
+              ecLevel: 'H',
+              quietZone: 4,
+              pixelSize: 512,
+              centerMark: initialCenterMark,
+              alt: 'Scan to verify your FAUNA piece',
+            })
+          : '';
+    const previewQrSvg = initialStoredSvg;
+    const previewMarkLabel = initialCenterMark
+      ? `FAUNA F (${Math.round(CENTER_MARK_RATIO * 100)}% fixed)`
+      : 'Plain (no mark)';
+
     bodyHtml = `
       <div class="card-box">
-        <h2 class="display-md" style="margin-bottom:16px;">${editing ? `Edit: ${editing.name}` : 'Add New Product'}</h2>
-        <form id="adm-prod-form">
-          <div class="form-grid-2">
-            <div class="field"><label>Product Name</label><input class="input" name="name" value="${editing?.name || ''}" required /></div>
-            <div class="field"><label>Brand</label><input class="input" name="brand" value="${editing?.brand || 'FAUNA'}" required /></div>
-            <div class="field"><label>Category</label>
-              <select class="select" name="category">
-                ${s.categories.map((c) => `<option value="${c.slug}" ${editing?.category === c.slug ? 'selected' : ''}>${c.name}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field"><label>Price (Rs)</label><input class="input" type="number" name="price" value="${editing?.price || 2999}" required /></div>
-            <div class="field"><label>Stock</label><input class="input" type="number" name="stock" value="${editing?.stock ?? 15}" required /></div>
-            <div class="field"><label>Sizes (comma-separated)</label><input class="input" name="sizes" value="${(editing?.sizes || ['S', 'M', 'L']).join(',')}" required /></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <h2 class="display-md">${editing ? `Edit: ${escapeHtml(editing.name)}` : 'Add New Product'}</h2>
+            ${editing ? `<div class="muted" style="font-size:12px;margin-top:4px;">Passport ID: <code>${escapeHtml(passport.productId)}</code> • QR v${passport.qrVersion}</div>` : ''}
           </div>
-          <div class="field"><label>Description</label><textarea class="textarea" name="description" rows="3" required>${editing?.description || ''}</textarea></div>
-          <label style="display:flex;gap:8px;align-items:center;margin-bottom:18px;">
-            <input type="checkbox" name="codEligible" ${editing?.codEligible ?? true ? 'checked' : ''} /> Cash on Delivery Eligible
-          </label>
-          <button type="submit" class="btn btn-black">${editing ? 'Save Product Changes' : 'Create Product'}</button>
+          <div class="tabs-bar" role="tablist" aria-label="Product editor tabs">
+            <button type="button" role="tab" aria-selected="${activeTab === 'details'}" class="tab-pill js-adm-prod-tab ${activeTab === 'details' ? 'is-active' : ''}" data-tab="details">Details</button>
+            <button type="button" role="tab" aria-selected="${activeTab === 'passport'}" class="tab-pill js-adm-prod-tab ${activeTab === 'passport' ? 'is-active' : ''}" data-tab="passport">Passport</button>
+          </div>
+        </div>
+
+        <form id="adm-prod-form" data-editing-id="${editing?.id || ''}">
+          <div id="adm-tab-details" ${activeTab !== 'details' ? 'hidden' : ''}>
+            <div class="form-grid-2">
+              <div class="field"><label>Product Name</label><input class="input" name="name" value="${escapeHtml(editing?.name || '')}" required /></div>
+              <div class="field"><label>Brand</label><input class="input" name="brand" value="${escapeHtml(editing?.brand || 'FAUNA')}" required /></div>
+              <div class="field"><label>Category</label>
+                <select class="select" name="category">
+                  ${s.categories.map((c) => `<option value="${c.slug}" ${editing?.category === c.slug ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Price (Rs)</label><input class="input" type="number" name="price" value="${editing?.price || 2999}" required /></div>
+              <div class="field"><label>Stock</label><input class="input" type="number" name="stock" value="${editing?.stock ?? 15}" required /></div>
+              <div class="field"><label>Sizes (comma-separated)</label><input class="input" name="sizes" value="${escapeHtml((editing?.sizes || ['S', 'M', 'L']).join(','))}" required /></div>
+            </div>
+            <div class="field"><label>Description</label><textarea class="textarea" name="description" rows="3" required>${escapeHtml(editing?.description || '')}</textarea></div>
+            <label style="display:flex;gap:8px;align-items:center;margin-bottom:18px;">
+              <input type="checkbox" name="codEligible" ${editing?.codEligible ?? true ? 'checked' : ''} /> Cash on Delivery Eligible
+            </label>
+            <button type="submit" class="btn btn-black">${editing ? 'Save Product Changes' : 'Create Product'}</button>
+          </div>
+
+          <div id="adm-tab-passport" ${activeTab !== 'passport' ? 'hidden' : ''}>
+            <div id="adm-qr-updated-banner" class="adm-qr-banner" hidden role="status" aria-live="polite">
+              <strong>QR updated</strong> — Passport version incremented and authenticity signature refreshed.
+            </div>
+
+            <div class="adm-passport-grid">
+              <div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="adm-pp-id">Internal Product ID (Admin only)</label>
+                    <input id="adm-pp-id" class="input" name="productId" value="${escapeHtml(passport.productId)}" placeholder="FNA-TIE-0001" required />
+                  </div>
+                  <div class="field">
+                    <label for="adm-pp-code">Opaque Passport Code (Used in QR URL)</label>
+                    <input id="adm-pp-code" class="input" name="passportCode" value="${escapeHtml(passport.passportCode)}" readonly />
+                  </div>
+                  <div class="field">
+                    <label for="adm-pp-animal">Animal Inspiration (Admin note)</label>
+                    <input id="adm-pp-animal" class="input" name="animalInspiration" value="${escapeHtml(passport.animalInspiration)}" placeholder="[VERIFY]" />
+                  </div>
+                  <div class="field">
+                    <label for="adm-pp-fabric">Fabric</label>
+                    <input id="adm-pp-fabric" class="input" name="fabric" value="${escapeHtml(passport.fabric)}" placeholder="100% silk, hand-finished" />
+                  </div>
+                  <div class="field">
+                    <label for="adm-pp-gsm">Fabric Weight (GSM)</label>
+                    <input id="adm-pp-gsm" class="input" name="fabricWeightGsm" value="${escapeHtml(passport.fabricWeightGsm)}" placeholder="[VERIFY with supplier]" />
+                  </div>
+                  <div class="field">
+                    <label for="adm-pp-origin">Manufactured In</label>
+                    <input id="adm-pp-origin" class="input" name="manufacturedIn" value="${escapeHtml(passport.manufacturedIn)}" placeholder="[VERIFY with supplier]" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Wash Care (icons + text)</label>
+                  <div class="adm-wash-grid">
+                    ${WASH_CARE_OPTIONS.map(
+                      (opt) => `
+                        <label class="adm-wash-check">
+                          <input type="checkbox" name="washCare" value="${opt.code}" ${washCodes.has(opt.code) ? 'checked' : ''} />
+                          ${opt.svg}
+                          <span>${escapeHtml(opt.label)}</span>
+                        </label>
+                      `
+                    ).join('')}
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="adm-pp-verified-at">Verified Date</label>
+                    <input id="adm-pp-verified-at" class="input" type="date" name="verifiedAt" value="${escapeHtml((passport.verifiedAt || '').slice(0, 10))}" />
+                  </div>
+                  <div class="field">
+                    <label>Signed Token Preview (demo HMAC-SHA256)</label>
+                    <input class="input" id="adm-pp-token-preview" value="${escapeHtml(editing ? formatAdminTokenPreview(editing) : 'Generated on save')}" readonly />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <label style="margin:0;">Size Guide Rows (Length / Width / Knot)</label>
+                    <button type="button" class="btn btn-outline btn-sm" id="adm-add-size-row">+ Add Row</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table" id="adm-size-guide-table">
+                      <thead>
+                        <tr><th>Size Label</th><th>Length</th><th>Width</th><th>Knot</th><th></th></tr>
+                      </thead>
+                      <tbody>
+                        ${passport.sizeGuide
+                          .map(
+                            (row) => `
+                              <tr class="adm-size-row">
+                                <td><input class="input js-sg-label" value="${escapeHtml(row.label)}" placeholder="One Size" /></td>
+                                <td><input class="input js-sg-length" value="${escapeHtml(row.length)}" placeholder="[VERIFY]" /></td>
+                                <td><input class="input js-sg-width" value="${escapeHtml(row.width)}" placeholder="[VERIFY]" /></td>
+                                <td><input class="input js-sg-knot" value="${escapeHtml(row.knot)}" placeholder="[VERIFY]" /></td>
+                                <td><button type="button" class="btn btn-outline btn-sm js-sg-remove" aria-label="Remove row">×</button></td>
+                              </tr>
+                            `
+                          )
+                          .join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+                  <button type="submit" class="btn btn-black">${editing ? 'Save Passport & Update QR' : 'Create Product & Passport'}</button>
+                  ${editing ? `<a href="${buildPassportPath(editing)}" class="btn btn-outline" id="adm-open-passport-link">Open Passport Page</a>` : ''}
+                </div>
+              </div>
+
+              <!-- QR Preview & Print Controls -->
+              <aside class="adm-qr-panel">
+                <div class="micro-label" style="margin-bottom:8px;">QR Code Preview</div>
+                <div class="adm-qr-preview-box" id="adm-qr-preview-box">
+                  ${hasQrPreview ? previewQrSvg : `<div class="muted" style="font-size:12px;text-align:center;padding:24px;">Click "Generate QR" to create a signed QR code.</div>`}
+                </div>
+                <div class="adm-qr-meta" id="adm-qr-meta">
+                  <div><strong>Internal ID:</strong> <code id="adm-meta-id">${escapeHtml(passport.productId)}</code></div>
+                  <div><strong>Passport Code:</strong> <code id="adm-meta-code">${escapeHtml(passport.passportCode)}</code></div>
+                  <div><strong>Version:</strong> <span id="adm-meta-ver">v${passport.qrVersion}</span></div>
+                  <div><strong>Generated:</strong> <span id="adm-meta-gen">${passport.qrGeneratedAt ? formatPassportDate(passport.qrGeneratedAt) : 'Not generated'}</span></div>
+                  <div><strong>ECC:</strong> <span id="adm-meta-ecc">Level H (~30%) · 4-mod quiet zone</span></div>
+                  <div><strong>Centre mark:</strong> <span id="adm-meta-mark">${previewMarkLabel}</span></div>
+                </div>
+                <div class="adm-qr-actions">
+                  <button type="button" class="btn btn-black btn-sm" id="adm-gen-qr-btn">Generate QR with FAUNA mark</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="adm-gen-plain-qr-btn">Generate plain QR</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="adm-scan-test-btn" ${!hasQrPreview ? 'disabled' : ''}>Scan test</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="adm-dl-svg-btn" ${!hasQrPreview ? 'disabled' : ''}>Download SVG (print)</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="adm-dl-png-btn" ${!hasQrPreview ? 'disabled' : ''}>Download PNG (1024px)</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="adm-print-label-btn" ${!hasQrPreview ? 'disabled' : ''}>Print tag label</button>
+                  ${editing ? `<button type="button" class="btn btn-outline btn-sm" id="adm-reset-code-btn" style="color:var(--error);border-color:rgba(192,57,43,0.45);">Reset passport code</button>` : ''}
+                </div>
+                <div id="adm-scan-test-result" class="adm-scan-result" hidden role="status" aria-live="polite"></div>
+                <p class="muted" style="font-size:11px;margin-top:10px;line-height:1.45;">
+                  ECC H enforced with fixed 16% FAUNA &ldquo;F&rdquo; mark. Print back bottom-right on matte white paper at ≥ 2.5 cm × 2.5 cm (3 cm preferred, ≥ 300 dpi SVG).
+                </p>
+              </aside>
+            </div>
+          </div>
         </form>
       </div>
     `;
@@ -435,40 +635,377 @@ export async function render(container, ctx) {
     })
   );
 
-  container.querySelector('#adm-prod-form')?.addEventListener('submit', (e) => {
+  // Product editor tab switching, size guide row editing, QR generation, PNG/SVG downloads, and print label
+  container.querySelectorAll('.js-adm-prod-tab').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.tab;
+      container.querySelectorAll('.js-adm-prod-tab').forEach((b) => {
+        const active = b.dataset.tab === targetTab;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      const det = container.querySelector('#adm-tab-details');
+      const pp = container.querySelector('#adm-tab-passport');
+      if (det) det.hidden = targetTab !== 'details';
+      if (pp) pp.hidden = targetTab !== 'passport';
+    })
+  );
+
+  const sizeTableBody = container.querySelector('#adm-size-guide-table tbody');
+  const bindRemoveSizeRow = (scope) => {
+    scope.querySelectorAll('.js-sg-remove').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const rows = sizeTableBody?.querySelectorAll('.adm-size-row') || [];
+        if (rows.length <= 1) return showToast('Keep at least one size guide row.', 'info');
+        btn.closest('tr')?.remove();
+      })
+    );
+  };
+  if (sizeTableBody) bindRemoveSizeRow(sizeTableBody);
+
+  container.querySelector('#adm-add-size-row')?.addEventListener('click', () => {
+    if (!sizeTableBody) return;
+    const tr = document.createElement('tr');
+    tr.className = 'adm-size-row';
+    tr.innerHTML = `
+      <td><input class="input js-sg-label" value="" placeholder="Size label" /></td>
+      <td><input class="input js-sg-length" value="[VERIFY]" placeholder="[VERIFY]" /></td>
+      <td><input class="input js-sg-width" value="[VERIFY]" placeholder="[VERIFY]" /></td>
+      <td><input class="input js-sg-knot" value="[VERIFY]" placeholder="[VERIFY]" /></td>
+      <td><button type="button" class="btn btn-outline btn-sm js-sg-remove" aria-label="Remove row">×</button></td>
+    `;
+    sizeTableBody.appendChild(tr);
+    bindRemoveSizeRow(tr);
+  });
+
+  const collectPassportFormValues = (form) => {
+    const fd = new FormData(form);
+    const productId = String(fd.get('productId') || '').trim().toUpperCase();
+    const passportCode = String(fd.get('passportCode') || '').trim() || generatePassportCode(getState().products);
+    const animalInspiration = String(fd.get('animalInspiration') || '[VERIFY]').trim() || '[VERIFY]';
+    const fabric = String(fd.get('fabric') || '[VERIFY with supplier]').trim() || '[VERIFY with supplier]';
+    const fabricWeightGsm = String(fd.get('fabricWeightGsm') || '[VERIFY with supplier]').trim() || '[VERIFY with supplier]';
+    const manufacturedIn = String(fd.get('manufacturedIn') || '[VERIFY with supplier]').trim() || '[VERIFY with supplier]';
+    const selectedWashCodes = fd.getAll('washCare').map((v) => String(v));
+    const washCare = selectedWashCodes.length
+      ? selectedWashCodes.map((code) => {
+          const found = WASH_CARE_OPTIONS.find((o) => o.code === code);
+          return { code, label: found?.label || code };
+        })
+      : [{ code: 'verify', label: '[VERIFY with supplier]' }];
+    const verifiedAtRaw = String(fd.get('verifiedAt') || '').trim();
+    const verifiedAt = verifiedAtRaw ? new Date(`${verifiedAtRaw}T00:00:00.000Z`).toISOString() : '';
+
+    const sizeGuide = Array.from(form.querySelectorAll('.adm-size-row')).map((tr) => ({
+      label: tr.querySelector('.js-sg-label')?.value.trim() || 'Standard',
+      length: tr.querySelector('.js-sg-length')?.value.trim() || '[VERIFY]',
+      width: tr.querySelector('.js-sg-width')?.value.trim() || '[VERIFY]',
+      knot: tr.querySelector('.js-sg-knot')?.value.trim() || '[VERIFY]',
+    }));
+
+    return { productId, passportCode, animalInspiration, fabric, fabricWeightGsm, manufacturedIn, washCare, verifiedAt, sizeGuide };
+  };
+
+  const passportFieldsChanged = (prevProduct, nextVals) => {
+    if (!prevProduct) return true;
+    const prev = getPassportData(prevProduct);
+    return (
+      prev.productId !== nextVals.productId ||
+      prev.animalInspiration !== nextVals.animalInspiration ||
+      prev.fabric !== nextVals.fabric ||
+      prev.fabricWeightGsm !== nextVals.fabricWeightGsm ||
+      prev.manufacturedIn !== nextVals.manufacturedIn ||
+      (prev.verifiedAt || '').slice(0, 10) !== (nextVals.verifiedAt || '').slice(0, 10) ||
+      JSON.stringify(prev.washCare) !== JSON.stringify(nextVals.washCare) ||
+      JSON.stringify(prev.sizeGuide) !== JSON.stringify(nextVals.sizeGuide)
+    );
+  };
+
+  let activeEditingProduct = isProductEdit ? getState().products.find((p) => p.id === ctx.params.id) : null;
+  let currentQrSvg = (() => {
+    if (!activeEditingProduct || !activeEditingProduct.passportCode || !activeEditingProduct.authenticityToken) return null;
+    const pp = getPassportData(activeEditingProduct);
+    if (
+      activeEditingProduct.qrSvg &&
+      activeEditingProduct.qrSvgVersion === pp.qrVersion &&
+      activeEditingProduct.qrSvgCode === pp.passportCode
+    ) {
+      return activeEditingProduct.qrSvg;
+    }
+    return renderQrSvg(buildPassportQrUrl(activeEditingProduct), {
+      ecLevel: 'H',
+      quietZone: 4,
+      pixelSize: 512,
+      centerMark: activeEditingProduct.qrCenterMark !== false,
+      alt: 'Scan to verify your FAUNA piece',
+    });
+  })();
+
+  const syncQrPreviewUi = (productObj, showUpdatedBanner = false, { centerMark = true, storedSvg = null } = {}) => {
+    const pp = getPassportData(productObj);
+    const qrUrl = buildPassportQrUrl(productObj);
+    const svg =
+      storedSvg ||
+      renderQrSvg(qrUrl, {
+        ecLevel: 'H',
+        quietZone: 4,
+        pixelSize: 512,
+        centerMark,
+        alt: 'Scan to verify your FAUNA piece',
+      });
+    currentQrSvg = svg;
+
+    const box = container.querySelector('#adm-qr-preview-box');
+    if (box) box.innerHTML = svg;
+
+    const metaId = container.querySelector('#adm-meta-id');
+    const metaCode = container.querySelector('#adm-meta-code');
+    const metaVer = container.querySelector('#adm-meta-ver');
+    const metaGen = container.querySelector('#adm-meta-gen');
+    const metaMark = container.querySelector('#adm-meta-mark');
+    const codeInput = container.querySelector('#adm-pp-code');
+    const tokPreview = container.querySelector('#adm-pp-token-preview');
+    const scanOut = container.querySelector('#adm-scan-test-result');
+    if (metaId) metaId.textContent = pp.productId;
+    if (metaCode) metaCode.textContent = pp.passportCode;
+    if (metaMark) metaMark.textContent = centerMark ? `FAUNA F (${Math.round(CENTER_MARK_RATIO * 100)}% fixed)` : 'Plain (no mark)';
+    if (codeInput) codeInput.value = pp.passportCode;
+    if (tokPreview) tokPreview.value = formatAdminTokenPreview(productObj);
+    if (metaVer) metaVer.textContent = `v${pp.qrVersion}`;
+    if (metaGen) metaGen.textContent = pp.qrGeneratedAt ? formatPassportDate(pp.qrGeneratedAt) : 'Not generated';
+    if (scanOut) scanOut.hidden = true;
+    ['#adm-dl-png-btn', '#adm-dl-svg-btn', '#adm-print-label-btn', '#adm-scan-test-btn'].forEach((sel) => {
+      const btn = container.querySelector(sel);
+      if (btn) btn.disabled = false;
+    });
+    const link = container.querySelector('#adm-open-passport-link');
+    if (link) link.href = buildPassportPath(productObj);
+    if (showUpdatedBanner) {
+      const banner = container.querySelector('#adm-qr-updated-banner');
+      if (banner) banner.hidden = false;
+    }
+    return svg;
+  };
+
+  const generateAndPersistQr = async (useCenterMark) => {
+    const form = container.querySelector('#adm-prod-form');
+    if (!form) return;
+    const vals = collectPassportFormValues(form);
+    if (!vals.productId) {
+      showToast('Enter a valid internal Product ID first.', 'error');
+      return;
+    }
+    const changed = passportFieldsChanged(activeEditingProduct, vals);
+    const prevVer = activeEditingProduct ? getPassportData(activeEditingProduct).qrVersion : 0;
+    const nextVersion = activeEditingProduct ? (changed ? prevVer + 1 : prevVer) : 1;
+    const nowIso = new Date().toISOString();
+    // Sign opaque passportCode + version (never internal productId)
+    const token = await signPassportToken(vals.passportCode, nextVersion);
+    const baseObj = {
+      ...(activeEditingProduct || {
+        name: form.querySelector('[name="name"]')?.value.trim() || 'New FAUNA Piece',
+        category: form.querySelector('[name="category"]')?.value || 'accessories',
+      }),
+      ...vals,
+      qrVersion: nextVersion,
+      authenticityToken: token,
+      qrGeneratedAt: nowIso,
+      verifiedAt: vals.verifiedAt || nowIso,
+      qrCenterMark: useCenterMark,
+    };
+    const svg = renderQrSvg(buildPassportQrUrl(baseObj), {
+      ecLevel: 'H',
+      quietZone: 4,
+      pixelSize: 512,
+      centerMark: useCenterMark,
+      alt: 'Scan to verify your FAUNA piece',
+    });
+    const withStoredSvg = {
+      ...baseObj,
+      qrSvg: svg,
+      qrSvgVersion: nextVersion,
+      qrSvgCode: vals.passportCode,
+    };
+
+    if (activeEditingProduct && activeEditingProduct.id) {
+      setState({
+        products: getState().products.map((p) => (p.id === withStoredSvg.id ? withStoredSvg : p)),
+      });
+      activeEditingProduct = withStoredSvg;
+      syncQrPreviewUi(withStoredSvg, changed, { centerMark: useCenterMark, storedSvg: svg });
+      showToast(changed ? 'QR updated' : (useCenterMark ? 'Branded QR generated (ECC H)' : 'Plain QR generated (ECC H)'), 'success');
+    } else {
+      activeEditingProduct = withStoredSvg;
+      syncQrPreviewUi(withStoredSvg, false, { centerMark: useCenterMark, storedSvg: svg });
+      showToast('QR generated — save product to persist.', 'success');
+    }
+  };
+
+  container.querySelector('#adm-gen-qr-btn')?.addEventListener('click', () => generateAndPersistQr(true));
+  container.querySelector('#adm-gen-plain-qr-btn')?.addEventListener('click', () => generateAndPersistQr(false));
+
+  container.querySelector('#adm-scan-test-btn')?.addEventListener('click', async () => {
+    const out = container.querySelector('#adm-scan-test-result');
+    if (!out || !currentQrSvg || !activeEditingProduct) return;
+    out.hidden = false;
+    out.className = 'adm-scan-result';
+    out.textContent = 'Decoding 512px QR bitmap with Reed-Solomon ECC-H check…';
+    try {
+      const expectedUrl = buildPassportQrUrl(activeEditingProduct);
+      const imageData = await svgToImageData(currentQrSvg, 512);
+      const res = decodeQrFromImageData(imageData);
+      if (res.ok && res.text === expectedUrl) {
+        out.className = 'adm-scan-result is-pass';
+        out.innerHTML = `
+          <div><strong>PASS</strong> — Decoded URL matches exactly</div>
+          <div class="adm-scan-url"><code>${escapeHtml(res.text)}</code></div>
+          <div class="adm-scan-meta">ECC ${res.ecLevel} • v${res.version} (${res.size}×${res.size}) • RS errors corrected: ${res.errorsCorrected} (max ${res.maxCorrectablePerBlock}/block) • Quiet zone: ${res.quietZone.join('/')}</div>
+        `;
+      } else {
+        out.className = 'adm-scan-result is-fail';
+        out.innerHTML = `<strong>FAIL</strong> — ${escapeHtml(res.ok ? `URL mismatch: got ${res.text}` : res.error || 'Could not decode QR.')}`;
+      }
+    } catch (err) {
+      out.className = 'adm-scan-result is-fail';
+      out.innerHTML = `<strong>FAIL</strong> — ${escapeHtml(err?.message || 'Unexpected decode error.')}`;
+    }
+  });
+
+  container.querySelector('#adm-reset-code-btn')?.addEventListener('click', () => {
+    if (!activeEditingProduct) return;
+    openConfirmModal({
+      title: 'Reset Passport Code',
+      message:
+        'WARNING: Resetting the passport code creates a new opaque URL and permanently invalidates all previously printed QR tags for this piece. Continue?',
+      confirmLabel: 'Reset & Invalidate Old Tags',
+      onConfirm: async () => {
+        const newCode = generatePassportCode(getState().products);
+        const nowIso = new Date().toISOString();
+        const newVersion = 1;
+        const newToken = await signPassportToken(newCode, newVersion);
+        const useMark = activeEditingProduct.qrCenterMark !== false;
+        const updatedBase = {
+          ...activeEditingProduct,
+          passportCode: newCode,
+          qrVersion: newVersion,
+          authenticityToken: newToken,
+          qrGeneratedAt: nowIso,
+          verifiedAt: nowIso,
+          qrCenterMark: useMark,
+        };
+        const svg = renderQrSvg(buildPassportQrUrl(updatedBase), {
+          ecLevel: 'H',
+          quietZone: 4,
+          pixelSize: 512,
+          centerMark: useMark,
+          alt: 'Scan to verify your FAUNA piece',
+        });
+        const updated = {
+          ...updatedBase,
+          qrSvg: svg,
+          qrSvgVersion: newVersion,
+          qrSvgCode: newCode,
+        };
+        setState({
+          products: getState().products.map((p) => (p.id === updated.id ? updated : p)),
+        });
+        activeEditingProduct = updated;
+        syncQrPreviewUi(updated, true, { centerMark: useMark, storedSvg: svg });
+        showToast('Passport code reset — old QR tags will no longer work.', 'info');
+      },
+    });
+  });
+
+  container.querySelector('#adm-dl-png-btn')?.addEventListener('click', async () => {
+    if (!activeEditingProduct || !currentQrSvg) return;
+    const pp = getPassportData(activeEditingProduct);
+    await downloadQrPngFromSvg(currentQrSvg, `${pp.passportCode}-tag-qr-1024px.png`, 1024);
+  });
+
+  container.querySelector('#adm-dl-svg-btn')?.addEventListener('click', () => {
+    if (!activeEditingProduct || !currentQrSvg) return;
+    const pp = getPassportData(activeEditingProduct);
+    downloadSvgString(currentQrSvg, `${pp.passportCode}-tag-qr-print.svg`);
+  });
+
+  container.querySelector('#adm-print-label-btn')?.addEventListener('click', () => {
+    if (!activeEditingProduct) return;
+    openPrintLabelDialog(activeEditingProduct, {
+      qrSvg: currentQrSvg,
+      centerMark: activeEditingProduct.qrCenterMark !== false,
+    });
+  });
+
+  container.querySelector('#adm-prod-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fd = new FormData(e.target);
+    const form = e.target;
+    const fd = new FormData(form);
     const editing = isProductEdit ? getState().products.find((p) => p.id === ctx.params.id) : null;
-    const name = fd.get('name').trim();
+    const name = String(fd.get('name') || '').trim();
     const slug = editing?.slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const item = {
+    const passportVals = collectPassportFormValues(form);
+    const changed = editing ? passportFieldsChanged(editing, passportVals) : true;
+    const prevVer = editing ? getPassportData(editing).qrVersion : 0;
+    const nextVersion = editing ? (changed ? prevVer + 1 : prevVer) : 1;
+    const nowIso = new Date().toISOString();
+    const authenticityToken = await signPassportToken(passportVals.passportCode, nextVersion);
+    const useMark = editing ? (editing.qrCenterMark !== false) : true;
+
+    const itemBase = {
       id: editing?.id || `prod-${Date.now()}`,
       slug,
       name,
-      brand: fd.get('brand').trim(),
-      category: fd.get('category'),
+      brand: String(fd.get('brand') || 'FAUNA').trim(),
+      category: String(fd.get('category') || 'accessories'),
       price: Number(fd.get('price')),
       oldPrice: editing?.oldPrice || null,
       rating: editing?.rating || 4.8,
       reviewCount: editing?.reviewCount || 1,
       stock: Number(fd.get('stock')),
       codEligible: fd.get('codEligible') === 'on',
-      isNew: true,
+      isNew: editing?.isNew ?? true,
       isBestSeller: editing?.isBestSeller || false,
       isOnSale: editing?.isOnSale || false,
-      tags: ['NEW'],
-      sizes: fd.get('sizes').split(',').map((x) => x.trim()).filter(Boolean),
+      tags: editing?.tags || ['NEW'],
+      sizes: String(fd.get('sizes') || 'ONE SIZE').split(',').map((x) => x.trim()).filter(Boolean),
       colors: editing?.colors || ['Obsidian Black'],
       images: editing?.images || ['/images/products/p1-1.webp', '/images/products/p1-2.webp'],
-      description: fd.get('description').trim(),
+      description: String(fd.get('description') || '').trim(),
       details: editing?.details || ['FAUNA craftsmanship'],
+      ...passportVals,
+      verifiedAt: passportVals.verifiedAt || editing?.verifiedAt || nowIso,
+      qrVersion: nextVersion,
+      qrGeneratedAt: nowIso,
+      authenticityToken,
+      qrCenterMark: useMark,
     };
+    const svg = renderQrSvg(buildPassportQrUrl(itemBase), {
+      ecLevel: 'H',
+      quietZone: 4,
+      pixelSize: 512,
+      centerMark: useMark,
+      alt: 'Scan to verify your FAUNA piece',
+    });
+    const item = {
+      ...itemBase,
+      qrSvg: svg,
+      qrSvgVersion: nextVersion,
+      qrSvgCode: passportVals.passportCode,
+    };
+
     const next = editing
       ? getState().products.map((p) => (p.id === editing.id ? item : p))
       : [item, ...getState().products];
     setState({ products: next });
-    showToast(editing ? 'Product updated.' : 'Product created!', 'success');
-    ctx.navigate('/admin/products');
+    activeEditingProduct = item;
+
+    if (editing && changed) {
+      syncQrPreviewUi(item, true, { centerMark: useMark, storedSvg: svg });
+      showToast('QR updated', 'success');
+    } else {
+      showToast(editing ? 'Product updated.' : 'Product created with QR Passport!', 'success');
+      ctx.navigate('/admin/products');
+    }
   });
 
   container.querySelectorAll('.js-adm-confirm-cod').forEach((b) =>

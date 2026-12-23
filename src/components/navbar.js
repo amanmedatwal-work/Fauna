@@ -21,7 +21,7 @@ export function renderNavbar(currentPath = '/') {
   const cartCount = s.cart.reduce((sum, i) => sum + i.qty, 0);
   const wishCount = s.wishlist.length;
   const unreadNotifs = s.notifications.filter((n) => !n.read).length;
-  const isHero = currentPath === '/';
+  const isHero = currentPath === '/' || currentPath.startsWith('/p/');
   lastScrolledState = null;
 
   const announcementRoot = document.getElementById('announcement-root');
@@ -52,7 +52,7 @@ export function renderNavbar(currentPath = '/') {
         </div>
 
         <a href="/" class="nav-brand" aria-label="FAUNA Home">
-          ${getFaunaLogoSvg({ variant: 'compact', color: 'currentColor', height: 24, className: 'nav-logo-mark' })}
+          ${getFaunaLogoSvg({ variant: 'primary', color: 'currentColor', height: 24, className: 'nav-logo-mark' })}
         </a>
 
         <div class="nav-actions">
@@ -81,7 +81,7 @@ export function renderNavbar(currentPath = '/') {
     <aside class="nav-sidebar" id="nav-sidebar" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
       <div class="nav-sidebar-header">
         <a href="/" class="nav-sidebar-brand" aria-label="FAUNA Home">
-          ${getFaunaLogoSvg({ variant: 'compact', color: '#000000', height: 22 })}
+          ${getFaunaLogoSvg({ variant: 'primary', color: '#000000', height: 22 })}
         </a>
         <button type="button" class="icon-btn nav-sidebar-close" id="close-nav-sidebar" aria-label="Close menu">${icons.close}</button>
       </div>
@@ -190,6 +190,7 @@ export function renderNavbar(currentPath = '/') {
   };
 
   const unlockPageScroll = () => {
+    if (document.getElementById('modal-root')?.firstElementChild) return;
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
     document.body.style.paddingRight = '';

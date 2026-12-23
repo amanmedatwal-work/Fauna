@@ -28,6 +28,7 @@ gsap.registerPlugin(ScrollTrigger, Observer);
 const loadHome = () => import('./pages/home.js');
 const loadShop = () => import('./pages/shop.js');
 const loadProduct = () => import('./pages/product.js');
+const loadPassport = () => import('./pages/passport.js');
 const loadCart = () => import('./pages/cart.js');
 const loadCheckout = () => import('./pages/checkout.js');
 const loadOrder = () => import('./pages/order.js');
@@ -49,6 +50,8 @@ const routeDefinitions = [
   { path: ROUTES.BRANDS, title: 'Fauna Houses', load: loadShop },
   { path: ROUTES.SEARCH, title: 'Search', load: loadShop },
   { path: ROUTES.PRODUCT, title: 'Product Detail', load: loadProduct },
+  { path: ROUTES.PASSPORT_INDEX, title: 'Product Not Found', description: 'Verify FAUNA piece authenticity, fabric, origin, care, and sizing.', load: loadPassport },
+  { path: ROUTES.PASSPORT, title: 'Product Passport', description: 'Verify FAUNA piece authenticity, fabric, origin, care, and sizing.', load: loadPassport },
   { path: ROUTES.CART, title: 'Cart', load: loadCart },
   { path: ROUTES.WISHLIST, title: 'Wishlist', load: loadCart },
   { path: ROUTES.CHECKOUT, title: 'Checkout', load: loadCheckout },

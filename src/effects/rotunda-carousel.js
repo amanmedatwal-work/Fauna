@@ -450,6 +450,7 @@ export function mountRotundaCarousel({
   let viewW = 1;
   let viewH = 1;
   let aspect = 16 / 9;
+  let isVisible = false;
   const tanHalfFov = Math.tan(((FOV * 0.5) * Math.PI) / 180);
 
   const measure = () => {
@@ -647,7 +648,6 @@ export function mountRotundaCarousel({
   stage.addEventListener('click', onStageClickCapture, true);
 
   // Off-screen pause & lazy texture loading via IntersectionObserver
-  let isVisible = false;
   let rafId = 0;
   let lastFrameTs = performance.now();
   let destroyed = false;

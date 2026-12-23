@@ -5,22 +5,76 @@ import { icons } from './icons.js';
 import { showToast } from './toast.js';
 import { addToCart } from './product-card.js';
 import { navigate } from '../router.js';
+import { getPassportData, escapeHtml } from '../lib/passport.js';
 
 function getModalRoot() {
   return document.getElementById('modal-root');
 }
 
+let lastFocusedElement = null;
+let activeEscHandler = null;
+let isScrollLocked = false;
+let prevHtmlOverflow = '';
+let prevBodyOverflow = '';
+let prevBodyPaddingRight = '';
+
+function lockModalScroll() {
+  if (isScrollLocked) return;
+  isScrollLocked = true;
+  prevHtmlOverflow = document.documentElement.style.overflow;
+  prevBodyOverflow = document.body.style.overflow;
+  prevBodyPaddingRight = document.body.style.paddingRight;
+  const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+  if (scrollbarW > 0) {
+    document.body.style.paddingRight = `${scrollbarW}px`;
+  }
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  window.__lenis?.stop();
+}
+
+function unlockModalScroll() {
+  if (!isScrollLocked) return;
+  isScrollLocked = false;
+  document.documentElement.style.overflow = prevHtmlOverflow;
+  document.body.style.overflow = prevBodyOverflow;
+  document.body.style.paddingRight = prevBodyPaddingRight;
+  window.__lenis?.start();
+}
+
+function restoreModalFocus() {
+  if (activeEscHandler) {
+    document.removeEventListener('keydown', activeEscHandler);
+    activeEscHandler = null;
+  }
+  unlockModalScroll();
+  const el = lastFocusedElement;
+  lastFocusedElement = null;
+  if (el && el.isConnected && typeof el.focus === 'function') {
+    requestAnimationFrame(() => el.focus());
+  }
+}
+
 export function closeModal() {
   const root = getModalRoot();
-  if (!root || !root.firstElementChild) return;
+  if (!root || !root.firstElementChild) {
+    restoreModalFocus();
+    return;
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const overlay = root.querySelector('.modal-backdrop, .search-overlay');
   const dialog = root.querySelector('.modal-dialog');
   if (reduced || !overlay) {
     root.innerHTML = '';
+    restoreModalFocus();
     return;
   }
-  const tl = gsap.timeline({ onComplete: () => { root.innerHTML = ''; } });
+  const tl = gsap.timeline({
+    onComplete: () => {
+      root.innerHTML = '';
+      restoreModalFocus();
+    },
+  });
   if (dialog) tl.to(dialog, { autoAlpha: 0, y: 12, scale: 0.97, duration: 0.2, ease: 'power2.in' });
   tl.to(overlay, { autoAlpha: 0, duration: 0.2, ease: 'power2.in' }, dialog ? '-=0.12' : 0);
 }
@@ -28,10 +82,18 @@ export function closeModal() {
 function mountModal(html, { wide = false, dark = false, onMount } = {}) {
   const root = getModalRoot();
   if (!root) return;
+  if (activeEscHandler) {
+    document.removeEventListener('keydown', activeEscHandler);
+    activeEscHandler = null;
+  }
+  if (!lastFocusedElement && document.activeElement instanceof HTMLElement) {
+    lastFocusedElement = document.activeElement;
+  }
+  lockModalScroll();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.innerHTML = `
-    <div class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="modal-dialog ${wide ? 'is-wide' : ''} ${dark ? 'is-dark' : ''}">
+    <div class="modal-backdrop" role="dialog" aria-modal="true" data-lenis-prevent>
+      <div class="modal-dialog ${wide ? 'is-wide' : ''} ${dark ? 'is-dark' : ''}" data-lenis-prevent>
         ${html}
       </div>
     </div>
@@ -45,15 +107,36 @@ function mountModal(html, { wide = false, dark = false, onMount } = {}) {
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) closeModal();
   });
+  backdrop.addEventListener('wheel', (e) => {
+    const scrollable = e.target.closest('.modal-body');
+    if (!scrollable) {
+      e.preventDefault();
+      return;
+    }
+    e.stopPropagation();
+    const atTop = scrollable.scrollTop <= 0 && e.deltaY < 0;
+    const atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 1 && e.deltaY > 0;
+    if (atTop || atBottom) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+  backdrop.addEventListener('touchmove', (e) => {
+    if (!e.target.closest('.modal-body')) {
+      e.preventDefault();
+    }
+  }, { passive: false });
   root.querySelectorAll('.js-close-modal').forEach((btn) => btn.addEventListener('click', closeModal));
-  const escHandler = (e) => {
+  activeEscHandler = (e) => {
     if (e.key === 'Escape') {
       closeModal();
-      document.removeEventListener('keydown', escHandler);
     }
   };
-  document.addEventListener('keydown', escHandler);
+  document.addEventListener('keydown', activeEscHandler);
   if (typeof onMount === 'function') onMount(root);
+  const firstClose = root.querySelector('.js-close-modal');
+  if (firstClose && typeof firstClose.focus === 'function') {
+    requestAnimationFrame(() => firstClose.focus());
+  }
 }
 
 export function openQuickViewModal(slug) {
@@ -133,8 +216,16 @@ export function openSearchOverlay() {
   const recent = JSON.parse(localStorage.getItem('fauna_recent_searches') || '["Sequin Tie","Wool Blazer","Evening Dress"]');
   const trending = ['Tailoring', 'Cashmere', 'Trench', 'Derby', 'Box Tote', 'Nocturne'];
 
+  if (activeEscHandler) {
+    document.removeEventListener('keydown', activeEscHandler);
+    activeEscHandler = null;
+  }
+  if (!lastFocusedElement && document.activeElement instanceof HTMLElement) {
+    lastFocusedElement = document.activeElement;
+  }
+  lockModalScroll();
   root.innerHTML = `
-    <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search store">
+    <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search store" data-lenis-prevent>
       <div class="container">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
           <span class="micro-label" style="color:var(--mid-grey);">Search FAUNA</span>
@@ -167,13 +258,12 @@ export function openSearchOverlay() {
   if (!reduced && overlayEl) {
     gsap.fromTo(overlayEl, { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out' });
   }
-  const searchEsc = (e) => {
+  activeEscHandler = (e) => {
     if (e.key === 'Escape') {
       closeModal();
-      document.removeEventListener('keydown', searchEsc);
     }
   };
-  document.addEventListener('keydown', searchEsc);
+  document.addEventListener('keydown', activeEscHandler);
 
   const input = root.querySelector('#overlay-search-input');
   const resultsEl = root.querySelector('#overlay-search-results');
@@ -222,17 +312,40 @@ export function openSearchOverlay() {
   root.querySelectorAll('.js-close-search').forEach((b) => b.addEventListener('click', closeModal));
 }
 
-export function openSizeGuideModal() {
+export function openSizeGuideModal(product = null) {
+  const passport = product ? getPassportData(product) : null;
+  // Never expose internal productId or passport code in customer-facing size guide
+  const passportSizeSection = passport
+    ? `
+      <div style="margin-bottom:22px;">
+        <div class="micro-label" style="margin-bottom:8px;">${escapeHtml(product.name)} — Dimensions</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Width</th><th scope="col">Knot</th></tr></thead>
+            <tbody>
+              ${passport.sizeGuide
+                .map(
+                  (row) => `<tr><td>${escapeHtml(row.label)}</td><td>${escapeHtml(row.length)}</td><td>${escapeHtml(row.width)}</td><td>${escapeHtml(row.knot)}</td></tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `
+    : '';
+
   mountModal(`
     <div class="modal-header">
       <span class="micro-label">FAUNA Size Guide (CM / IN)</span>
       <button type="button" class="icon-btn js-close-modal" aria-label="Close">${icons.close}</button>
     </div>
     <div class="modal-body">
+      ${passportSizeSection}
       <p class="muted" style="margin-bottom:16px;font-size:13px;">FAUNA garments follow an architectural tailored block. Between sizes? Size down for a closer fit.</p>
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Size</th><th>Chest (cm)</th><th>Waist (cm)</th><th>Shoulder (cm)</th><th>UK Shoe</th></tr></thead>
+          <thead><tr><th scope="col">Size</th><th scope="col">Chest (cm)</th><th scope="col">Waist (cm)</th><th scope="col">Shoulder (cm)</th><th scope="col">UK Shoe</th></tr></thead>
           <tbody>
             <tr><td>XS / 28</td><td>88–92</td><td>72–76</td><td>43</td><td>UK 6</td></tr>
             <tr><td>S / 30</td><td>93–97</td><td>77–81</td><td>45</td><td>UK 7</td></tr>

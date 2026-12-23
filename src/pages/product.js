@@ -92,7 +92,7 @@ export async function render(container, ctx) {
               </span>
             </div>
 
-            <p style="color:var(--charcoal);margin-bottom:22px;">${product.description}</p>
+            <p style="color:var(--charcoal);margin-bottom:20px;">${product.description}</p>
 
             <div class="field">
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -300,7 +300,7 @@ export async function render(container, ctx) {
     e.currentTarget.innerHTML = icons.heart(nowWished);
     animateHeartBounce(e.currentTarget);
   });
-  container.querySelector('#pdp-size-guide')?.addEventListener('click', openSizeGuideModal);
+  container.querySelector('#pdp-size-guide')?.addEventListener('click', () => openSizeGuideModal(product));
   container.querySelector('#pdp-share')?.addEventListener('click', () => openShareModal(product.name));
 
   // Pincode checker

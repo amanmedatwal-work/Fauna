@@ -4,7 +4,8 @@ import initialCoupons from './data/coupons.json';
 import initialPincodes from './data/pincodes.json';
 import initialReviews from './data/reviews.json';
 
-const STORAGE_KEY = 'fauna_store_state_v1';
+const STORAGE_KEY = 'fauna_store_state_v4';
+const LEGACY_STORAGE_KEYS = ['fauna_store_state_v3', 'fauna_store_state_v2', 'fauna_store_state_v1'];
 
 const defaultOrders = [
   {
@@ -239,25 +240,100 @@ function createInitialState() {
   };
 }
 
+const initialProductById = new Map(initialProducts.map((p) => [p.id, p]));
+const initialProductBySlug = new Map(initialProducts.map((p) => [p.slug, p]));
+
+/**
+ * Ensures any product object (from fresh JSON, stale localStorage, or HMR state)
+ * carries its full QR Passport fields without overwriting saved admin edits.
+ */
+export function hydrateProductPassport(product) {
+  if (!product) return product;
+  const fresh = initialProductById.get(product.id) || initialProductBySlug.get(product.slug);
+  if (!fresh) return product;
+
+  const hasLegacyImg = !product.images?.length || String(product.images[0]).startsWith('/images/products/');
+  const baseProd = hasLegacyImg
+    ? { ...product, name: fresh.name, description: fresh.description, images: fresh.images }
+    : product;
+
+  return {
+    ...baseProd,
+    details: Array.isArray(baseProd.details) && baseProd.details.length ? baseProd.details : fresh.details,
+    productId:
+      baseProd.productId && !String(baseProd.productId).endsWith('-0000')
+        ? baseProd.productId
+        : fresh.productId,
+    passportCode: baseProd.passportCode || fresh.passportCode,
+    animalInspiration: baseProd.animalInspiration ?? fresh.animalInspiration,
+    fabric: baseProd.fabric || baseProd.details?.[0] || fresh.fabric,
+    fabricWeightGsm: baseProd.fabricWeightGsm || fresh.fabricWeightGsm,
+    manufacturedIn: baseProd.manufacturedIn || fresh.manufacturedIn,
+    washCare: Array.isArray(baseProd.washCare) && baseProd.washCare.length ? baseProd.washCare : fresh.washCare,
+    authenticityToken: baseProd.authenticityToken || fresh.authenticityToken,
+    verifiedAt: baseProd.verifiedAt ?? fresh.verifiedAt,
+    sizeGuide: Array.isArray(baseProd.sizeGuide) && baseProd.sizeGuide.length ? baseProd.sizeGuide : fresh.sizeGuide,
+    qrGeneratedAt: baseProd.qrGeneratedAt ?? fresh.qrGeneratedAt,
+    qrVersion: Number(baseProd.qrVersion) >= 1 ? Number(baseProd.qrVersion) : fresh.qrVersion,
+    qrSvg: baseProd.qrSvg || null,
+    qrCenterMark: typeof baseProd.qrCenterMark === 'boolean' ? baseProd.qrCenterMark : true,
+    apiInfo: baseProd.apiInfo || null,
+  };
+}
+
+function hydrateAllProducts(products) {
+  if (!Array.isArray(products) || !products.length) return initialProducts.map((p) => ({ ...p }));
+  let changed = false;
+  const next = products.map((p) => {
+    const needsFill =
+      !p.productId ||
+      String(p.productId).endsWith('-0000') ||
+      !p.passportCode ||
+      !p.authenticityToken ||
+      !p.fabric ||
+      !Array.isArray(p.details) ||
+      !p.details.length ||
+      !Array.isArray(p.sizeGuide) ||
+      !p.sizeGuide.length ||
+      !Array.isArray(p.washCare) ||
+      !p.washCare.length ||
+      !(Number(p.qrVersion) >= 1);
+    if (!needsFill) return p;
+    const hydrated = hydrateProductPassport(p);
+    if (hydrated !== p) changed = true;
+    return hydrated;
+  });
+  return changed ? next : products;
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createInitialState();
-    const parsed = JSON.parse(raw);
+    const legacyRaw = !raw
+      ? LEGACY_STORAGE_KEYS.map((k) => localStorage.getItem(k)).find(Boolean) || null
+      : null;
+    if (!raw && !legacyRaw) return createInitialState();
+
+    const parsed = JSON.parse(raw || legacyRaw);
     const base = createInitialState();
 
-    // Sync upgraded CDN product/category images into any stale cached localStorage items
-    const productById = new Map(base.products.map((p) => [p.id, p]));
+    // Sync upgraded CDN images and backfill QR passport fields into any stale cached localStorage items
     const catBySlug = new Map(base.categories.map((c) => [c.slug, c]));
 
-    const products = Array.isArray(parsed.products)
-      ? parsed.products.map((p) => {
-          const fresh = productById.get(p.id);
-          if (!fresh) return p;
-          const hasLegacyImg = !p.images?.length || String(p.images[0]).startsWith('/images/products/');
-          return hasLegacyImg ? { ...p, name: fresh.name, description: fresh.description, images: fresh.images } : p;
-        })
-      : base.products;
+    let products;
+    if (raw && Array.isArray(parsed.products)) {
+      products = parsed.products.map((p) => hydrateProductPassport(p));
+    } else if (legacyRaw) {
+      // Migrating from v1: always start with clean verified catalog products from products.json,
+      // then append any valid custom admin-created products that don't collide with seeded IDs.
+      const seededIds = new Set(base.products.map((p) => p.id));
+      const customProducts = Array.isArray(parsed.products)
+        ? parsed.products.filter((p) => p && p.id && !seededIds.has(p.id) && p.name && p.price > 0)
+        : [];
+      products = [...base.products, ...customProducts];
+    } else {
+      products = base.products;
+    }
 
     const categories = Array.isArray(parsed.categories)
       ? parsed.categories.map((c) => {
@@ -270,14 +346,14 @@ function loadState() {
 
     const cart = Array.isArray(parsed.cart)
       ? parsed.cart.map((item) => {
-          const fresh = productById.get(item.productId);
+          const fresh = initialProductById.get(item.productId);
           return fresh && String(item.image || '').startsWith('/images/products/')
             ? { ...item, image: fresh.images[0] }
             : item;
         })
       : base.cart;
 
-    return {
+    const migrated = {
       ...base,
       ...parsed,
       products,
@@ -285,6 +361,15 @@ function loadState() {
       cart,
       codSettings: { ...base.codSettings, ...(parsed.codSettings || {}) },
     };
+
+    if (!raw && legacyRaw) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      } catch {
+        // ignore quota errors
+      }
+    }
+    return migrated;
   } catch {
     return createInitialState();
   }
@@ -302,6 +387,12 @@ function persist() {
 }
 
 export function getState() {
+  // Self-heal stale in-memory state (e.g., Vite HMR after products.json schema updates)
+  const hydratedProducts = hydrateAllProducts(state.products);
+  if (hydratedProducts !== state.products) {
+    state = { ...state, products: hydratedProducts };
+    persist();
+  }
   return state;
 }
 

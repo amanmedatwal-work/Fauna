@@ -6,6 +6,8 @@ export const ROUTES = {
   SHOP: '/shop',
   CATEGORY: '/category/:slug',
   PRODUCT: '/product/:slug',
+  PASSPORT_INDEX: '/p',
+  PASSPORT: '/p/:passportCode',
   SEARCH: '/search',
   CART: '/cart',
   CHECKOUT: '/checkout',

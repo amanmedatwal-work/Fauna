@@ -136,11 +136,6 @@ export async function render(container, ctx) {
         ></video>
       </div>
 
-      <div class="hero-loader" id="hero-loader">
-        <span class="micro-label">LOADING FAUNA FILM</span>
-        <div class="hero-loader-bar"><span></span></div>
-      </div>
-
       <div class="hero-mobile-watermark" aria-hidden="true">FAUNA</div>
       <div class="hero-scroll-indicator" aria-hidden="true">
         <span>SCROLL</span>
@@ -632,29 +627,13 @@ export async function render(container, ctx) {
 
   // Hero Video: continuous loop autoplay
   const heroVideos = Array.from(container.querySelectorAll('.js-hero-video'));
-  const heroLoader = container.querySelector('#hero-loader');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hideHeroLoader = () => heroLoader?.classList.add('is-hidden');
   let onVisChange = null;
 
   if (heroVideos.length) {
     if (reducedMotion) {
       heroVideos.forEach((v) => v.pause());
-      hideHeroLoader();
     } else {
-      const waitVideo = (v) =>
-        v.readyState >= 2
-          ? Promise.resolve()
-          : new Promise((resolve) => {
-            v.addEventListener('canplay', resolve, { once: true });
-            v.addEventListener('loadeddata', resolve, { once: true });
-            v.addEventListener('error', resolve, { once: true });
-          });
-      Promise.race([
-        Promise.all(heroVideos.map(waitVideo)),
-        new Promise((resolve) => setTimeout(resolve, 900)),
-      ]).then(hideHeroLoader);
-
       heroVideos.forEach((v) => {
         v.loop = true;
         v.muted = true;
@@ -673,8 +652,6 @@ export async function render(container, ctx) {
       };
       document.addEventListener('visibilitychange', onVisChange);
     }
-  } else {
-    hideHeroLoader();
   }
 
   // Stacked Deck interactions (Pincode modal + clickable tab jump)

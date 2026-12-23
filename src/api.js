@@ -1,4 +1,4 @@
-import { getState, setState, formatRs } from './store.js';
+import { getState, setState, formatRs, hydrateProductPassport } from './store.js';
 
 const delay = (ms = 140) => new Promise((r) => setTimeout(r, ms));
 
@@ -34,6 +34,23 @@ export const api = {
         poolByApiCat[cat] = (responses[idx]?.products || []).filter((item) => Array.isArray(item.images) && item.images.length > 0);
       });
 
+      const buildApiInfo = (item) => {
+        if (!item) return null;
+        return {
+          apiId: item.id ?? null,
+          sku: item.sku || null,
+          brand: item.brand || null,
+          weight: item.weight != null ? `${item.weight}` : null,
+          dimensions: item.dimensions
+            ? `${item.dimensions.width} × ${item.dimensions.height} × ${item.dimensions.depth} cm`
+            : null,
+          warrantyInformation: item.warrantyInformation || null,
+          shippingInformation: item.shippingInformation || null,
+          returnPolicy: item.returnPolicy || null,
+          availabilityStatus: item.availabilityStatus || null,
+        };
+      };
+
       const cursors = {};
       const s = getState();
       const updatedProducts = s.products.map((prod) => {
@@ -50,12 +67,12 @@ export const api = {
         const currentUrl = prod.images?.[0] || '';
         const matched = items.find((it) => it.images.some((u) => u === currentUrl));
         if (matched) {
-          return { ...prod, images: matched.images.slice(0, 3) };
+          return { ...prod, images: matched.images.slice(0, 3), apiInfo: buildApiInfo(matched) };
         }
         const idx = cursors[prod.category] || 0;
         cursors[prod.category] = idx + 1;
         const picked = items[idx % items.length];
-        return picked ? { ...prod, images: picked.images.slice(0, 3) } : prod;
+        return picked ? { ...prod, images: picked.images.slice(0, 3), apiInfo: buildApiInfo(picked) } : prod;
       });
 
       freeApiSynced = true;
@@ -107,7 +124,19 @@ export const api = {
 
   async getProductBySlug(slug) {
     await delay(60);
-    return getState().products.find((p) => p.slug === slug) || null;
+    const raw = String(slug || '').trim();
+    const found = getState().products.find((p) => p.slug === raw) || null;
+    return found ? hydrateProductPassport(found) : null;
+  },
+
+  getProductByPassportCode(passportCode) {
+    const clean = String(passportCode || '').trim();
+    if (!clean) return null;
+    // Strictly match opaque random passportCode — NEVER match internal productId
+    const found =
+      getState().products.find((p) => p.passportCode && p.passportCode === clean) ||
+      null;
+    return found ? hydrateProductPassport(found) : null;
   },
 
   async checkPincode(pincode) {
